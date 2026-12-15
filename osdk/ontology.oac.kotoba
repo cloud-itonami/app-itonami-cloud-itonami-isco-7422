@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7422
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.ictinstallationservicecoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7422")
+  (:iri-base "https://itonami.cloud/ns/ict-installation-service-coordination#")
+
+  (class :ict-installation-service-coordination/InstallationSite
+    (:extends [:kotoba/Resource])
+    (:implements [:ict-installation-service-coordination/DomainGovernedArtifact])
+    (:primary-key :ict-installation-service-coordination/siteId)
+    (:required [:ict-installation-service-coordination/siteId :ict-installation-service-coordination/siteName :ict-installation-service-coordination/address :ict-installation-service-coordination/siteType :ict-installation-service-coordination/heightAccessRequired :ict-installation-service-coordination/electricalHazardLevel :ict-installation-service-coordination/lastInspection :ict-installation-service-coordination/crewId])
+    (:invariant "Every ServiceSchedule must have a linked GovernorDecision with outcome 'approved' before transition to active status.")
+    (:meaning "Enforces that no service schedule reaches :commit state without passing through the :govern -> :decide pipeline."))
+
+  (class :ict-installation-service-coordination/InstallerCrew
+    (:extends [:kotoba/Resource])
+    (:implements [:ict-installation-service-coordination/DomainGovernedArtifact])
+    (:primary-key :ict-installation-service-coordination/crewId)
+    (:required [:ict-installation-service-coordination/crewId :ict-installation-service-coordination/crewName :ict-installation-service-coordination/memberCount :ict-installation-service-coordination/certificationLevel :ict-installation-service-coordination/activeStatus :ict-installation-service-coordination/registrationDate])
+    (:invariant "SupplyOrder.estimatedDelivery must be <= ServiceSchedule.scheduledStart for all linked orders.")
+    (:meaning "Ensures supply orders are dispatched only after schedule approval and before the scheduled start time."))
+
+  (class :ict-installation-service-coordination/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:ict-installation-service-coordination/DomainGovernedArtifact])
+    (:primary-key :ict-installation-service-coordination/orderId)
+    (:required [:ict-installation-service-coordination/orderId :ict-installation-service-coordination/orderStatus :ict-installation-service-coordination/itemDescription :ict-installation-service-coordination/quantity :ict-installation-service-coordination/estimatedDelivery :ict-installation-service-coordination/totalCost :ict-installation-service-coordination/scheduleId])
+    (:invariant "SafetyAuditRecord.auditTimestamp must equal the creation timestamp; no update action is permitted after recording.")
+    (:meaning "Guarantees that safety audit records are append-only in the audit ledger and cannot be modified post-recording."))
+
+  (class :ict-installation-service-coordination/ServiceSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:ict-installation-service-coordination/DomainGovernedArtifact])
+    (:primary-key :ict-installation-service-coordination/scheduleId)
+    (:required [:ict-installation-service-coordination/scheduleId :ict-installation-service-coordination/scheduledStart :ict-installation-service-coordination/scheduledEnd :ict-installation-service-coordination/priority :ict-installation-service-coordination/isRecurring :ict-installation-service-coordination/governorApproval :ict-installation-service-coordination/siteId :ict-installation-service-coordination/decisionId])
+    (:invariant "InstallerCrew.certificationLevel must be >= InstallationSite.requiredCertification for every crewAssignedToSite link.")
+    (:meaning "Prevents assignment of crews to sites requiring certifications the crew does not hold."))
+
+  (class :ict-installation-service-coordination/SafetyAuditRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:ict-installation-service-coordination/DomainGovernedArtifact])
+    (:primary-key :ict-installation-service-coordination/auditId)
+    (:required [:ict-installation-service-coordination/auditId :ict-installation-service-coordination/auditType :ict-installation-service-coordination/findings :ict-installation-service-coordination/complianceScore :ict-installation-service-coordination/auditTimestamp :ict-installation-service-coordination/requiresFollowUp :ict-installation-service-coordination/siteId])
+    (:invariant "GovernorDecision.actorNodeId must be one of the valid state-graph nodes; no node may be skipped in the forward path.")
+    (:meaning "Enforces the langgraph state-graph transition order :intake -> :advise -> :govern -> :decide -> :commit with optional :request-approval loop"))
+
+  (class :ict-installation-service-coordination/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:ict-installation-service-coordination/DomainGovernedArtifact])
+    (:primary-key :ict-installation-service-coordination/decisionId)
+    (:required [:ict-installation-service-coordination/decisionId :ict-installation-service-coordination/decisionOutcome :ict-installation-service-coordination/rationale :ict-installation-service-coordination/decisionTimestamp :ict-installation-service-coordination/isEscalated :ict-installation-service-coordination/actorNodeId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record of a governor-gated decision made by the ICTInstallGovernor actor, including escalation outcomes."))
+
+  (relation :ict-installation-service-coordination/siteHasSchedule
+    (:from :ict-installation-service-coordination/InstallationSite)
+    (:to :ict-installation-service-coordination/ServiceSchedule)
+    (:foreign-key :ict-installation-service-coordination/siteId))
+
+  (relation :ict-installation-service-coordination/crewAssignedToSite
+    (:from :ict-installation-service-coordination/InstallerCrew)
+    (:to :ict-installation-service-coordination/InstallationSite)
+    (:foreign-key :ict-installation-service-coordination/crewId))
+
+  (relation :ict-installation-service-coordination/scheduleRequiresSupply
+    (:from :ict-installation-service-coordination/ServiceSchedule)
+    (:to :ict-installation-service-coordination/SupplyOrder)
+    (:foreign-key :ict-installation-service-coordination/scheduleId))
+
+  (relation :ict-installation-service-coordination/siteHasAudit
+    (:from :ict-installation-service-coordination/InstallationSite)
+    (:to :ict-installation-service-coordination/SafetyAuditRecord)
+    (:foreign-key :ict-installation-service-coordination/siteId))
+
+  (relation :ict-installation-service-coordination/decisionGovernsSchedule
+    (:from :ict-installation-service-coordination/GovernorDecision)
+    (:to :ict-installation-service-coordination/ServiceSchedule)
+    (:foreign-key :ict-installation-service-coordination/decisionId))
+
+  (action :ict-installation-service-coordination/register-installation-site
+    (:target :ict-installation-service-coordination/InstallationSite)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new installation site record with initial safety classification and governor review."))
+
+  (action :ict-installation-service-coordination/approve-service-schedule
+    (:target :ict-installation-service-coordination/ServiceSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a service schedule for governor approval; triggers the :govern -> :decide pipeline."))
+
+  (action :ict-installation-service-coordination/dispatch-supply-order
+    (:target :ict-installation-service-coordination/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a supply order as dispatched and link it to the active service schedule."))
+
+  (action :ict-installation-service-coordination/record-safety-audit
+    (:target :ict-installation-service-coordination/SafetyAuditRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a new safety audit finding against an installation site with compliance scoring."))
+
+  (action :ict-installation-service-coordination/escalate-governor-decision
+    (:target :ict-installation-service-coordination/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Escalate a pending governor decision to human-in-the-loop review per ADR-2607121000."))
+
+)
