@@ -8,9 +8,27 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace dispatchSupplyOrder {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,12 +40,6 @@ export namespace dispatchSupplyOrder {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    estimatedDelivery: {
-      displayName: 'EstimatedDelivery';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,41 +53,35 @@ export namespace dispatchSupplyOrder {
       nullable: false;
       type: 'string';
     };
-    itemDescription: {
-      displayName: 'ItemDescription';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    orderId: {
-      displayName: 'OrderId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    orderStatus: {
-      displayName: 'OrderStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    quantity: {
-      displayName: 'Quantity';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    scheduleId: {
-      displayName: 'ScheduleId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    totalCost: {
-      displayName: 'TotalCost';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +98,32 @@ export namespace dispatchSupplyOrder {
   };
 
   /**
-   * Mark a supply order as dispatched and link it to the active service schedule.
+   * Confirm ISCO-7422 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly estimatedDelivery?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly itemDescription: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly orderId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly orderStatus: ActionParam.PrimitiveType<'string'>;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly quantity: ActionParam.PrimitiveType<'integer'>;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly scheduleId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly totalCost?: ActionParam.PrimitiveType<'double'> | null;
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace dispatchSupplyOrder {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a supply order as dispatched and link it to the active service schedule.
+     * Confirm ISCO-7422 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: dispatchSupplyOrder.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<dispatchSupplyOrder.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Mark a supply order as dispatched and link it to the active service schedule.
+ * Confirm ISCO-7422 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} [estimatedDelivery]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} itemDescription
- * @param {ActionParam.PrimitiveType<"string">} orderId
- * @param {ActionParam.PrimitiveType<"string">} orderStatus
- * @param {ActionParam.PrimitiveType<"integer">} quantity
- * @param {ActionParam.PrimitiveType<"string">} [scheduleId]
- * @param {ActionParam.PrimitiveType<"double">} [totalCost]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface dispatchSupplyOrder extends ActionDefinition<dispatchSupplyOrder.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'dispatchSupplyOrder';
-    description: 'Mark a supply order as dispatched and link it to the active service schedule.';
-    displayName: 'Dispatch Supply Order';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISCO-7422 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      SupplyOrder: {
+      Isco7422SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: dispatchSupplyOrder.ParamsDefinition;
-    rid: 'ri.action.dispatch-supply-order';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'dispatch-supply-order';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: dispatchSupplyOrder.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'dispatchSupplyOrder';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'dispatch-supply-order';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const dispatchSupplyOrder: dispatchSupplyOrder = {
-  apiName: 'dispatchSupplyOrder',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'dispatch-supply-order',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };
