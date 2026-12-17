@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { InstallationSite } from './InstallationSite.js';
+import type { Isco7422ConceptNode } from './Isco7422ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace InstallerCrew {
+export namespace Isco7422CrosswalkEdge {
   export type PropertyKeys =
-    | 'activeStatus'
-    | 'certificationLevel'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'crewId'
-    | 'crewName'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'memberCount'
-    | 'registrationDate'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly crew: InstallationSite.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco7422ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeStatus: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CertificationLevel'
+     *   display name: 'ConceptNodeId'
      */
-    readonly certificationLevel: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +58,9 @@ export namespace InstallerCrew {
     /**
      *   property status: active
      *
-     *   display name: 'CrewId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly crewId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'CrewName'
-     */
-    readonly crewName: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -86,15 +82,33 @@ export namespace InstallerCrew {
     /**
      *   property status: active
      *
-     *   display name: 'MemberCount'
+     *   display name: 'MappingRelation'
      */
-    readonly memberCount: $PropType['integer'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace InstallerCrew {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<InstallerCrew, InstallerCrew.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7422CrosswalkEdge, Isco7422CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InstallerCrew.Props = keyof InstallerCrew.Props,
-  > = $Osdk.Instance<InstallerCrew, OPTIONS, K>;
+    K extends keyof Isco7422CrosswalkEdge.Props = keyof Isco7422CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco7422CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InstallerCrew.Props = keyof InstallerCrew.Props,
+    K extends keyof Isco7422CrosswalkEdge.Props = keyof Isco7422CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface InstallerCrew extends $ObjectTypeDefinition {
+export interface Isco7422CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'InstallerCrew';
-  primaryKeyApiName: 'crewId';
+  apiName: 'Isco7422CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: InstallerCrew.ObjectSet;
-    props: InstallerCrew.Props;
-    linksType: InstallerCrew.Links;
-    strictProps: InstallerCrew.StrictProps;
-    requiredProps: 'crewId';
-    apiName: 'InstallerCrew';
-    description: 'A team of ICT installers and servicers registered under the governor-gated actor system.';
-    displayName: 'Installer Crew';
+    objectSet: Isco7422CrosswalkEdge.ObjectSet;
+    props: Isco7422CrosswalkEdge.Props;
+    linksType: Isco7422CrosswalkEdge.Links;
+    strictProps: Isco7422CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco7422CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-7422 concepts to external registries.';
+    displayName: 'ISCO-7422 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,30 @@ export interface InstallerCrew extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      crew: $ObjectMetadata.Link<InstallationSite, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco7422ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'crewId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CertificationLevel'
+       *   display name: 'ConceptNodeId'
        */
-      certificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +193,9 @@ export interface InstallerCrew extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CrewId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      crewId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CrewName'
-       */
-      crewName: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +217,33 @@ export interface InstallerCrew extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MemberCount'
+       *   display name: 'MappingRelation'
        */
-      memberCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'OntologyVerificationState'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface InstallerCrew extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.InstallerCrew';
+    rid: 'ri.Isco7422CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'crewId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const InstallerCrew = {
+export const Isco7422CrosswalkEdge = {
   type: 'object',
-  apiName: 'InstallerCrew',
+  apiName: 'Isco7422CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'crewId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.InstallerCrew',
+    rid: 'ri.Isco7422CrosswalkEdge',
   },
-} satisfies InstallerCrew & { internalDoNotUseMetadata: { rid: string } } as InstallerCrew;
+} satisfies Isco7422CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco7422CrosswalkEdge;
